@@ -1,68 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Task Manager</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extended Task Manager</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      max-width: 600px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.5;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 0 15px;
+      background: #f5f7fa;
+      color: #222;
     }
-    form {
+    header {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 25px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
     }
-    input, textarea, button {
-      padding: 10px;
-      font-size: 14px;
-    }
-    .task-item {
-      border: 1px solid #ccc;
-      padding: 12px;
-      margin-bottom: 10px;
-      border-radius: 4px;
-    }
-    .task-item.completed .task-title {
-      text-decoration: line-through;
-      color: #777;
-    }
-    .task-actions {
-      margin-top: 10px;
-      display: flex;
-      gap: 8px;
-    }
-    #status-message {
-      margin-bottom: 15px;
+    .nav-btn {
+      background: #2563eb;
+      color: white;
+      padding: 8px 14px;
+      text-decoration: none;
+      border-radius: 6px;
       font-weight: bold;
     }
+    .card {
+      background: white;
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    h2 { margin-top: 0; font-size: 1.15rem; }
+    form, .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input, select, button {
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    input[type="text"] { flex: 1; min-width: 160px; }
+    button {
+      background: #10b981;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { opacity: 0.9; }
+    .category-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .tag {
+      background: #e0e7ff;
+      color: #1e40af;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .task-item {
+      border-bottom: 1px solid #eee;
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-done .task-title {
+      text-decoration: line-through;
+      color: #888;
+    }
+    .task-desc { font-size: 0.9rem; color: #555; margin: 4px 0; }
+    .task-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-edit { background: #f59e0b; }
+    .btn-delete { background: #ef4444; }
+    .btn-toggle { background: #3b82f6; }
   </style>
 </head>
 <body>
 
-  <h1>Task Manager</h1>
-  <p>Student ID: <span id="student-id">73740</span></p>
+  <header>
+    <h1>Extended Task Manager</h1>
+    <a href="statistics.html" class="nav-btn">View Statistics</a>
+  </header>
 
-  <p>
-    <a id="contribution-link" href="contribution.html">Go to Contributor Page</a>
-  </p>
+  <!-- 1. Categories Section -->
+  <div class="card">
+    <h2>Categories</h2>
+    <form id="categoryForm">
+      <input type="text" id="categoryName" placeholder="New category name (e.g. Urgent)" required />
+      <button type="submit">Add Category</button>
+    </form>
+    <div id="categoryList" class="category-tags"></div>
+  </div>
 
-  <div id="status-message"></div>
+  <!-- 2. Create Task Section -->
+  <div class="card">
+    <h2>Add New Task</h2>
+    <form id="taskForm">
+      <input type="text" id="taskTitle" placeholder="Task title" required />
+      <input type="text" id="taskDesc" placeholder="Description (optional)" />
+      <select id="taskCategory" required>
+        <option value="">Select category...</option>
+      </select>
+      <button type="submit">Add Task</button>
+    </form>
+  </div>
 
-  <form id="task-form">
-    <input type="hidden" id="task-edit-id" value="">
-    <input type="text" id="task-title" placeholder="Task title..." required>
-    <textarea id="task-description" placeholder="Task description (optional)..."></textarea>
-    <button type="submit" id="task-submit">Add Task</button>
-  </form>
+  <!-- 3. Filter Tasks Section -->
+  <div class="card">
+    <h2>Filter Tasks</h2>
+    <div class="filters">
+      <select id="filterCategory">
+        <option value="all">All Categories</option>
+      </select>
+      <select id="filterStatus">
+        <option value="all">All Statuses</option>
+        <option value="false">Incomplete Only</option>
+        <option value="true">Completed Only</option>
+      </select>
+    </div>
+  </div>
 
-  <h2>Tasks</h2>
-  <div id="task-list"></div>
+  <!-- 4. Task List Section -->
+  <div class="card">
+    <h2>Tasks</h2>
+    <div id="taskList">Loading tasks...</div>
+  </div>
 
   <script src="app.js"></script>
 </body>
